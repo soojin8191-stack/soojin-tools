@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>클로드 평가제 실전반 (교사반) · 2027.1.9(토) 오후 2~5시 | 수진쌤</title>
+<title>클로드 평가제 실전반 · 2027.1.9(토) 오후 2~5시 | 수진쌤</title>
 <meta name="description" content="2027년 1월 9일(토) 오후 2:00~5:00 · 비욘드워크 평촌점 2층 회의실 · 정원 6~8명 소수정예 · 수강료 80,000원 (계좌이체) · 수진쌤 클로드 평가제 실전반 신청 페이지">
 <meta name="theme-color" content="#E6F3FF">
-<meta property="og:title" content="[수진쌤] 1/9(토) 클로드 평가제 실전반 (교사반)">
+<meta property="og:title" content="[수진쌤] 1/9(토) 클로드 평가제 실전반">
 <meta property="og:description" content="2027년 1월 9일(토) 오후 2:00~5:00 · 비욘드워크 평촌점 2층 회의실 · 정원 6~8명 소수정예 · 수강료 80,000원">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://soojin8191-stack.github.io/soojin-tools/eval-class/">
@@ -267,22 +267,32 @@ h1 {
   border-radius: 16px;
   padding: 14px 16px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .date-main {
-  font-size: 17px;
+  font-size: clamp(14px, 4.5vw, 17px);
   font-weight: 800;
   color: var(--ink);
+  white-space: nowrap;
+  letter-spacing: -0.3px;
+  line-height: 1.3;
 }
 
 .date-sub {
   font-size: 13px;
   color: var(--ink-muted);
-  margin-top: 2px;
   font-weight: 600;
+  margin-top: 1px;
+}
+
+.schedule-head {
+  flex-wrap: wrap;
+}
+
+.schedule-head .ticket-pill {
+  margin-left: auto;
 }
 
 .ticket-pill {
@@ -593,7 +603,7 @@ textarea {
     <div class="hero-top">
       <div>
         <span class="brand-tag">수진쌤 @soojin_ssam · 오프라인 소수정예</span>
-        <h1>클로드 평가제 실전반 (교사반)</h1>
+        <h1>클로드 평가제 실전반</h1>
         <p class="subtitle">복잡한 평가제 서류·면담 준비, 내 노트북으로 직접 만지면서 3시간 만에 끝내는 오프라인 밀착 실습반이에요.</p>
       </div>
       <svg class="hero-icon" viewBox="0 0 72 72" aria-hidden="true">
@@ -637,15 +647,15 @@ textarea {
         <li class="curr-step">
           <span class="step-badge">1교시</span>
           <div>
-            <div class="curr-title">평가제 핵심 서류 &amp; 면담 포인트 잡기</div>
-            <div class="curr-desc">2024 개정 평가 매뉴얼 기준, 교사가 꼭 챙겨야 할 일지·관찰·면담 흐름 정리</div>
+            <div class="curr-title">클로드 세팅 · 지침 설정 · 스킬 다운로드 · 컨텍스트 첨부</div>
+            <div class="curr-desc">내 노트북에 클로드를 세팅하고, 내 원에 맞는 지침을 설정한 뒤 스킬을 다운로드하고 컨텍스트를 첨부해요</div>
           </div>
         </li>
         <li class="curr-step">
           <span class="step-badge">2교시</span>
           <div>
-            <div class="curr-title">클로드 스킬 세팅 &amp; 내 원 맞춤 실습</div>
-            <div class="curr-desc">노션·한그루·관찰일지 자료를 클로드에 넣고 우리 반 톤으로 바로 뽑아 보기</div>
+            <div class="curr-title">평가제 핵심 서류 3종 적용해보기 · 평가제 매뉴얼 점검 돌려보기 · 내 원 맞춤 실습</div>
+            <div class="curr-desc">배운 걸 평가제 핵심 서류 3종에 직접 적용해 보고, 평가제 매뉴얼 점검을 돌려 보며 내 원에 맞게 실습해요</div>
           </div>
         </li>
         <li class="curr-step">
@@ -661,7 +671,8 @@ textarea {
         <div class="sub-title">준비물</div>
         <ul>
           <li>개인 노트북 및 충전기 (필수)</li>
-          <li>클로드 계정 (무료 계정도 가능 · 유료 플랜 권장)</li>
+          <li>클로드 계정 — 유료 계정 권장 (무료 계정도 실습은 가능하지만, 파일 첨부·대화 용량 제한이 있을 수 있어요)</li>
+          <li>일지 메모, 평소 쓰는 알림장 말투</li>
           <li>실습에 바로 써 볼 우리 반 자료 1~2가지 (관찰일지·보육일지 등)</li>
         </ul>
       </div>
@@ -678,16 +689,14 @@ textarea {
 
     <div class="col">
       <section class="card" id="schedule">
-        <h2>
+        <h2 class="schedule-head">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
           확정 일정
+          <span class="ticket-pill">1회 확정</span>
         </h2>
         <div class="date-ticket">
-          <div>
-            <div class="date-main">2027년 1월 9일 (토) 오후 2:00 ~ 5:00</div>
-            <div class="date-sub">비욘드워크 평촌점 2층 회의실 · 3시간 실습</div>
-          </div>
-          <span class="ticket-pill">1회 확정</span>
+          <div class="date-main">2027. 1. 9 (토) 오후 2:00 ~ 5:00</div>
+          <div class="date-sub">비욘드워크 평촌점 2층 회의실 · 3시간 실습</div>
         </div>
 
         <div class="sub-block">
