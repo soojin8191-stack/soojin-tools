@@ -410,7 +410,7 @@ label {
   margin-left: 4px;
 }
 
-input[type="text"], textarea {
+input[type="text"], input[type="tel"], textarea {
   width: 100%;
   min-height: 46px;
   padding: 11px 14px;
@@ -423,11 +423,11 @@ input[type="text"], textarea {
   outline: none;
 }
 
-input[type="text"]:focus, textarea:focus {
+input[type="text"]:focus, input[type="tel"]:focus, textarea:focus {
   border-color: var(--accent);
 }
 
-input[type="text"]::placeholder, textarea::placeholder {
+input[type="text"]::placeholder, input[type="tel"]::placeholder, textarea::placeholder {
   color: var(--ink-muted);
   opacity: 0.65;
 }
