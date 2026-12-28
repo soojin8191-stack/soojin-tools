@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>아동발달종합평가 프롬프트 생성기</title>
+  <style>
+    :root {
+      --ground: #F6F7F9;
+      --card: #FFFFFF;
+      --fill: #F1F3F6;
+      --text: #111214;
+      --quiet: #6B7078;
+      --faint: #9AA0A8;
+      --key: #111214;
+      --on-key: #FFFFFF;
+      --accent: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --ok: #15803D;
+      --ok-soft: #ECFDF5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #101114;
+        --card: #1B1D22;
+        --fill: rgba(255, 255, 255, 0.07);
+        --text: #F4F5F7;
+        --quiet: #B6BAC4;
+        --faint: #7E8490;
+        --key: #F4F5F7;
+        --on-key: #111214;
+        --accent: #60A5FA;
+        --accent-soft: rgba(96, 165, 250, 0.14);
+        --ok: #4ADE80;
+        --ok-soft: rgba(74, 222, 128, 0.14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    header {
+      padding: 4px 4px 6px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--quiet);
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--quiet);
+    }
+    input[type="text"],
+    select,
+    textarea {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: var(--fill);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 12px 14px;
+      outline: none;
+      transition: box-shadow 120ms ease-out;
+    }
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      box-shadow: 0 0 0 2px var(--key);
+    }
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--faint);
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .select-wrap {
+      position: relative;
+    }
+    .select-wrap::after {
+      content: "▾";
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      color: var(--quiet);
+      pointer-events: none;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--quiet);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 38px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+    }
+    .chip.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    .chip:active, .btn:active {
+      transform: scale(0.97);
+    }
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      min-height: 46px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 120ms ease-out, opacity 120ms ease-out;
+    }
+    .btn-primary {
+      background: var(--key);
+      color: var(--on-key);
+      width: 100%;
+    }
+    .btn-soft {
+      background: var(--fill);
+      color: var(--text);
+      font-size: 13px;
+      min-height: 36px;
+      padding: 6px 12px;
+      font-weight: 600;
+    }
+    .btn-copy {
+      background: var(--accent);
+      color: #FFFFFF;
+      width: 100%;
+    }
+    .btn-copy.copied {
+      background: var(--ok);
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--quiet);
+      margin: 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .output-box {
+      background: var(--fill);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      max-height: 340px;
+      overflow-y: auto;
+      color: var(--text);
+    }
+    .empty-state {
+      color: var(--faint);
+      font-size: 14px;
+      margin: 0;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--quiet);
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>아동발달종합평가 프롬프트 생성기</h1>
+      <p class="subtitle">관찰일지를 넣고 버튼을 누르면 클로드·챗GPT에 바로 붙여넣을 맞춤 프롬프트가 완성돼요.</p>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">1. 기본 정보 &amp; 관찰일지</h2>
+        <button type="button" class="btn btn-soft" id="btnSample">예시 채우기</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="childName">아이 호칭 (실명 대신 익명 권장)</label>
+          <input type="text" id="childName" placeholder="예: A영아 또는 하늘이" />
+        </div>
+        <div class="field">
+          <label for="age">연령</label>
+          <div class="select-wrap">
+            <select id="age">
+              <option value="0">만 0세 (표준보육과정)</option>
+              <option value="1">만 1세 (표준보육과정)</option>
+              <option value="2" selected>만 2세 (표준보육과정)</option>
+              <option value="3">만 3세 (누리과정 + 기본생활습관)</option>
+              <option value="4">만 4세 (누리과정 + 기본생활습관)</option>
+              <option value="5">만 5세 (누리과정 + 기본생활습관)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>학기</label>
+          <div class="chips" id="termChips">
+            <button type="button" class="chip" data-term="1학기">1학기</button>
+            <button type="button" class="chip active" data-term="2학기">2학기 (성장 비교 포함)</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>문체</label>
+          <div class="chips" id="toneChips">
+            <button type="button" class="chip active" data-tone="개조식">~함 / ~임 (생활기록부용)</button>
+            <button type="button" class="chip" data-tone="서술형">~해요 / ~습니다 (부모 상담용)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="obsMain">이번 학기 관찰일지 (필수)</label>
+        <textarea id="obsMain" placeholder="관찰일지 내용을 복사해 붙여넣으세요. 날짜별 놀이 장면, 아이가 한 말, 학기 초와 달라진 모습을 그대로 넣으면 더 생생하게 나와요."></textarea>
+        <p class="hint">한글(.hwp) 파일이나 PDF는 내용을 드래그 복사해서 붙여넣어 주세요. 실명은 가명으로 바꿔 넣는 것을 권해요.</p>
+      </div>
+
+      <div class="field">
+        <label for="obsPrev">1학기 관찰일지 또는 이전 종합평가 (선택)</label>
+        <textarea id="obsPrev" style="min-height: 82px;" placeholder="비워 두셔도 되고, 1학기 내용을 넣으면 '1학기에 비해' 변화된 점을 구체적으로 연결해 써 줘요."></textarea>
+      </div>
+
+      <div style="display: flex; gap: 8px;">
+        <button type="button" class="btn btn-soft" id="btnClear" style="flex: 0 0 auto;">비우기</button>
+        <button type="button" class="btn btn-primary" id="btnGenerate" style="flex: 1;">맞춤 프롬프트 만들기</button>
+      </div>
+    </section>
+
+    <section class="card" id="resultCard">
+      <div class="card-head">
+        <h2 class="card-title">2. 완성된 프롬프트</h2>
+        <span class="badge" id="curriculumBadge">만 2세 · 표준보육과정</span>
+      </div>
+
+      <div id="outputArea">
+        <p class="empty-state">위에서 관찰일지를 넣고 '맞춤 프롬프트 만들기'를 누르면 여기에 복사할 프롬프트가 나와요.</p>
+      </div>
+
+      <button type="button" class="btn btn-copy" id="btnCopy" style="display: none;">프롬프트 전체 복사하기</button>
+      <p class="hint" id="afterHint" style="display: none;">복사한 뒤 사용하시는 <strong>클로드(Claude)</strong> 또는 <strong>챗GPT</strong> 새 대화창에 그대로 붙여넣어 실행하세요!</p>
+    </section>
+
+    <p class="footer-note">ⓒ 수진쌤(@soojin_ssam) · 로그인·API 비용 없이 누구나 바로 사용 가능</p>
+  </main>
+
+  <script>
+    let selectedTerm = '2학기';
+    let selectedTone = '개조식';
+
+    const ageEl = document.getElementById('age');
+    const childNameEl = document.getElementById('childName');
+    const obsMainEl = document.getElementById('obsMain');
+    const obsPrevEl = document.getElementById('obsPrev');
+    const badgeEl = document.getElementById('curriculumBadge');
+    const outputArea = document.getElementById('outputArea');
+    const btnCopy = document.getElementById('btnCopy');
+    const afterHint = document.getElementById('afterHint');
+
+    let lastPrompt = '';
+
+    function updateBadge() {
+      const age = Number(ageEl.value);
+      const curr = age <= 2 ? '표준보육과정 6영역' : '누리과정 5영역 + 기본생활습관';
+      badgeEl.textContent = `만 ${age}세 · ${curr}`;
+    }
+
+    ageEl.addEventListener('change', updateBadge);
+
+    document.getElementById('termChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      selectedTerm = btn.dataset.term;
+      document.querySelectorAll('#termChips .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+    });
+
+    document.getElementById('toneChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      selectedTone = btn.dataset.tone;
+      document.querySelectorAll('#toneChips .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+    });
+
+    document.getElementById('btnSample').addEventListener('click', () => {
+      childNameEl.value = 'A영아';
+      ageEl.value = '2';
+      updateBadge();
+      obsMainEl.value = `[9월] 블록 영역에서 자동차를 한 줄로 길게 세우며 "기차다, 칙칙폭폭!" 하고 혼자 놀이함. 친구가 다가오면 블록을 끌어안으며 경계함.\n[10월] 산책길에 떨어진 나뭇잎을 주워와 교실 색깔 분류 바구니에 넣으며 "선생님, 노란색 똑같아요!"라고 말함.\n[11월] 역할 영역에서 인형을 재우며 이불을 덮어주고, 옆 친구에게 "조용히 해, 아기 자"라고 말하며 함께 놀이함. 대변 후 스스로 바지를 올리려 시도함.`;
+      obsPrevEl.value = `[1학기] 학기 초에는 낯가림이 있어 교사 곁을 떠나지 못했으나, 점차 탐색 영역에 관심을 보이기 시작함.`;
+    });
+
+    document.getElementById('btnClear').addEventListener('click', () => {
+      childNameEl.value = '';
+      obsMainEl.value = '';
+      obsPrevEl.value = '';
+      lastPrompt = '';
+      outputArea.innerHTML = '<p class="empty-state">위에서 관찰일지를 넣고 \'맞춤 프롬프트 만들기\'를 누르면 여기에 복사할 프롬프트가 나와요.</p>';
+      btnCopy.style.display = 'none';
+      afterHint.style.display = 'none';
+    });
+
+    document.getElementById('btnGenerate').addEventListener('click', () => {
+      const obsMain = obsMainEl.value.trim();
+      if (!obsMain) {
+        outputArea.innerHTML = '<p class="empty-state" style="color: #DC2626;">이번 학기 관찰일지 내용을 먼저 붙여넣어 주세요!</p>';
+        btnCopy.style.display = 'none';
+        afterHint.style.display = 'none';
+        return;
+      }
+
+      const age = Number(ageEl.value);
+      const name = childNameEl.value.trim() || 'A영유아';
+      const obsPrev = obsPrevEl.value.trim();
+
+      const areas = age <= 2
+        ? [
+            '1. 기본생활습관 (식사·수면·배변·위생)',
+            '2. 신체운동·건강',
+            '3. 의사소통',
+            '4. 사회관계',
+            '5. 예술경험',
+            '6. 자연탐구'
+          ].join('\n')
+        : [
+            '1. 기본생활습관 (식사·정리·위생·안전)',
+            '2. 신체운동·건강',
+            '3. 의사소통',
+            '4. 사회관계',
+            '5. 예술경험',
+            '6. 자연탐구'
+          ].join('\n');
+
+      const curriculumName = age <= 2
+        ? '2024 개정 표준보육과정(0~2세)'
+        : '2019 개정 누리과정(3~5세) 및 기본생활습관';
+
+      const termRule = selectedTerm === '2학기'
+        ? `- 각 영역 평가에 '학기 초에 비해', '1학기에 비해' 등 시간 흐름에 따른 성장 변화를 자연스럽게 녹여 써 주세요.`
+        : `- 학기 초 적응 모습과 현재의 안정·확장된 모습을 비교해 성장 흐름이 보이게 써 주세요.`;
+
+      const toneRule = selectedTone === '개조식'
+        ? `- 문체: 반드시 '~함 / ~임 / ~보임' 형태의 깔끔한 개조식(생활기록부 문체)으로 작성하고 띄어쓰기를 정확히 지켜 주세요.`
+        : `- 문체: 학부모 상담 및 안내용으로 따뜻하고 전문적인 '~해요 / ~습니다' 서술형 문체로 작성해 주세요.`;
+
+      const prevSection = obsPrev
+        ? `\n[1학기 참고 기록]\n${obsPrev}\n`
+        : '';
+
+      lastPrompt = `너는 한국 어린이집·유치원에서 ${age}세 반을 맡은 경력 10년 차 담임교사야.
+아래 관찰일지를 바탕으로 '${curriculumName}'에 근거한 **${selectedTerm} 아동발달종합평가**를 작성해 줘.
+
+[대상]
+- 호칭: ${name} (만 ${age}세)
+
+[작성 영역]
+${areas}
+7. 교사 지원 계획 (가정 연계 포함)
+
+[작성 규칙 — 꼭 지켜 주세요]
+- 이론적인 교과서 문장만 나열하지 말고, 아래 관찰일지 속 **실제 놀이 장면·행동·아이의 말(에피소드) 1~2개를 구체적으로 녹여서** 써 주세요.
+${termRule}
+${toneRule}
+- 영역마다 250~320자 내외(공백 포함)로 균형 있게 작성하고, 각 영역 끝에 (글자 수)를 표기해 주세요.
+- 관찰일지에 없는 사건이나 허위 내용은 절대 지어내지 마세요.
+
+[이번 학기 관찰일지]
+${obsMain}${prevSection}`;
+
+      outputArea.innerHTML = '';
+      const box = document.createElement('div');
+      box.className = 'output-box';
+      box.textContent = lastPrompt;
+      outputArea.appendChild(box);
+
+      btnCopy.style.display = 'inline-flex';
+      btnCopy.textContent = '프롬프트 전체 복사하기';
+      btnCopy.classList.remove('copied');
+      afterHint.style.display = 'block';
+    });
+
+    btnCopy.addEventListener('click', async () => {
+      if (!lastPrompt) return;
+      try {
+        await navigator.clipboard.writeText(lastPrompt);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = lastPrompt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      btnCopy.textContent = '복사 완료! 클로드나 챗GPT에 붙여넣으세요 ✓';
+      btnCopy.classList.add('copied');
+      setTimeout(() => {
+        btnCopy.textContent = '프롬프트 전체 복사하기';
+        btnCopy.classList.remove('copied');
+      }, 2500);
+    });
+  </script>
+</body>
+</html>
