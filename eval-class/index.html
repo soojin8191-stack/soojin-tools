@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>클로드 평가제 실전반 (교사반) · 2027.1.9(토) 오후 2~5시 | 수진쌤</title>
+<meta name="description" content="2027년 1월 9일(토) 오후 2:00~5:00 · 비욘드워크 평촌점 2층 회의실 · 정원 6~8명 소수정예 · 수강료 80,000원 (계좌이체) · 수진쌤 클로드 평가제 실전반 신청 페이지">
+<meta name="theme-color" content="#E6F3FF">
+<meta property="og:title" content="[수진쌤] 1/9(토) 클로드 평가제 실전반 (교사반)">
+<meta property="og:description" content="2027년 1월 9일(토) 오후 2:00~5:00 · 비욘드워크 평촌점 2층 회의실 · 정원 6~8명 소수정예 · 수강료 80,000원">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://soojin8191-stack.github.io/soojin-tools/eval-class/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/*
+  수진쌤's signature sky-blue & deep-navy workshop invitation card.
+  Ground: clear sky blue (#E6F3FF) in light mode, deep midnight navy (#0D1B2A) in dark mode.
+*/
+:root {
+  --bg: #E6F3FF;
+  --surface: #FFFFFF;
+  --surface-alt: #F4F9FF;
+  --ink: #0F2744;
+  --ink-muted: #425B76;
+  --accent: #1A56DB;
+  --accent-deep: #0F2E5A;
+  --accent-soft: #DBEAFE;
+  --border: rgba(15, 39, 68, 0.12);
+  --ok-bg: #ECFDF5;
+  --ok-ink: #065F46;
+  --shadow: 0 12px 32px rgba(15, 39, 68, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0D1B2A;
+    --surface: #15263B;
+    --surface-alt: #1C314B;
+    --ink: #F0F6FC;
+    --ink-muted: #A9C1D9;
+    --accent: #60A5FA;
+    --accent-deep: #93C5FD;
+    --accent-soft: rgba(96, 165, 250, 0.16);
+    --border: rgba(240, 246, 252, 0.14);
+    --ok-bg: rgba(16, 185, 129, 0.16);
+    --ok-ink: #6EE7B7;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+}
+
+.hero {
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 24px 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero-icon {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}
+
+.brand-tag {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+h1 {
+  font-family: 'Jua', 'Pretendard Variable', 'Pretendard', sans-serif;
+  font-size: clamp(26px, 5vw, 34px);
+  line-height: 1.25;
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--border);
+}
+
+.info-item {
+  background: var(--surface-alt);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.info-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.info-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 780px) {
+  .main-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.card h2 {
+  font-family: 'Jua', 'Pretendard Variable', 'Pretendard', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  margin: 0 0 14px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.glyph {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.curriculum {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.curr-step {
+  background: var(--surface-alt);
+  border-radius: 14px;
+  padding: 13px 14px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.step-badge {
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .step-badge { color: #0D1B2A; }
+}
+
+.curr-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.curr-desc {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.sub-block {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.sub-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.sub-block ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+/* 확정 일정 티켓 */
+.date-ticket {
+  border: 2px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.date-main {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.date-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+.ticket-pill {
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ticket-pill { color: #0D1B2A; }
+}
+
+/* 수강료·계좌 */
+.fee-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.fee-label {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.fee-amount {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.account-box {
+  background: var(--surface-alt);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.account-info {
+  min-width: 0;
+}
+
+.account-bank {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.account-num {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.account-holder {
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.copy-btn {
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 10px 14px;
+  min-height: 44px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.copy-btn:active { transform: scale(0.97); }
+.copy-btn.copied { background: var(--ok-ink); }
+@media (prefers-color-scheme: dark) {
+  .copy-btn { color: #0D1B2A; }
+  .copy-btn.copied { color: #0D1B2A; background: #6EE7B7; }
+}
+
+.fee-note {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin: 10px 0 0;
+  line-height: 1.6;
+}
+
+/* 신청 폼 */
+.field {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.req {
+  color: #DC2626;
+  margin-left: 2px;
+}
+
+.opt {
+  color: var(--ink-muted);
+  font-weight: 500;
+  font-size: 12.5px;
+  margin-left: 4px;
+}
+
+input[type="text"], textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+input[type="text"]:focus, textarea:focus {
+  border-color: var(--accent);
+}
+
+input[type="text"]::placeholder, textarea::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.65;
+}
+
+textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.consent {
+  background: var(--surface-alt);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin: 4px 0 14px;
+}
+
+.consent-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  cursor: pointer;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.consent-head input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  flex-shrink: 0;
+  margin: 1px 0 0;
+  accent-color: var(--accent);
+}
+
+.consent-body {
+  margin-top: 8px;
+  padding-left: 29px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+.consent-body div { margin-bottom: 3px; }
+.consent-body b { color: var(--ink); font-weight: 700; margin-right: 4px; }
+
+.submit-btn {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: 'Jua', 'Pretendard Variable', 'Pretendard', sans-serif;
+  font-size: 19px;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+  margin-top: 4px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  .submit-btn { color: #0D1B2A; }
+}
+
+.submit-btn:active { transform: scale(0.985); }
+.submit-btn:disabled { opacity: 0.6; cursor: default; }
+
+.form-error {
+  display: none;
+  color: #DC2626;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.form-error.show { display: block; }
+
+.result-box {
+  display: none;
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border-radius: 16px;
+  padding: 16px;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.result-box.show { display: block; }
+
+.result-box strong {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.result-box .acct-line {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .result-box .acct-line { background: rgba(13, 27, 42, 0.55); }
+}
+
+.result-box .acct-line b { font-weight: 800; }
+
+.result-links {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.result-links a, .form-alt a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.form-alt {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.foot {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.foot a { color: var(--accent); font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="glyph-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></symbol>
+  <symbol id="glyph-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
+  <symbol id="glyph-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+  <symbol id="glyph-won" viewBox="0 0 24 24"><path d="M4 6l3 12 5-12 5 12 3-12"/><path d="M4 12h5M15 12h5"/></symbol>
+  <symbol id="glyph-pen" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l4 4"/></symbol>
+</svg>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <span class="brand-tag">수진쌤 @soojin_ssam · 오프라인 소수정예</span>
+        <h1>클로드 평가제 실전반 (교사반)</h1>
+        <p class="subtitle">복잡한 평가제 서류·면담 준비, 내 노트북으로 직접 만지면서 3시간 만에 끝내는 오프라인 밀착 실습반이에요.</p>
+      </div>
+      <svg class="hero-icon" viewBox="0 0 72 72" aria-hidden="true">
+        <rect x="8" y="10" width="56" height="36" rx="5" fill="#DBEAFE" stroke="#1A56DB" stroke-width="2.6"/>
+        <rect x="15" y="17" width="20" height="4.5" rx="2.2" fill="#1A56DB"/>
+        <rect x="15" y="25.5" width="34" height="3.2" rx="1.6" fill="#93C5FD"/>
+        <rect x="15" y="31.5" width="26" height="3.2" rx="1.6" fill="#93C5FD"/>
+        <rect x="15" y="37.5" width="30" height="3.2" rx="1.6" fill="#93C5FD"/>
+        <rect x="6" y="49" width="60" height="7" rx="3.5" fill="#0F2744"/>
+        <rect x="30" y="50.5" width="12" height="4" rx="2" fill="#E6F3FF"/>
+      </svg>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-label">일정</div>
+        <div class="info-val">2027년 1월 9일 (토) 오후 2:00 ~ 5:00</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">장소</div>
+        <div class="info-val">비욘드워크 평촌점 2층 회의실 (범계역)</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">정원</div>
+        <div class="info-val">6~8명 소수정예 · 3시간 실습</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">수강료</div>
+        <div class="info-val">80,000원 · 계좌이체 (스낵바 · 주차 2h 무료)</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="main-grid">
+    <section class="card">
+      <h2>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg>
+        3시간 이렇게 진행돼요
+      </h2>
+      <ul class="curriculum">
+        <li class="curr-step">
+          <span class="step-badge">1교시</span>
+          <div>
+            <div class="curr-title">평가제 핵심 서류 &amp; 면담 포인트 잡기</div>
+            <div class="curr-desc">2024 개정 평가 매뉴얼 기준, 교사가 꼭 챙겨야 할 일지·관찰·면담 흐름 정리</div>
+          </div>
+        </li>
+        <li class="curr-step">
+          <span class="step-badge">2교시</span>
+          <div>
+            <div class="curr-title">클로드 스킬 세팅 &amp; 내 원 맞춤 실습</div>
+            <div class="curr-desc">노션·한그루·관찰일지 자료를 클로드에 넣고 우리 반 톤으로 바로 뽑아 보기</div>
+          </div>
+        </li>
+        <li class="curr-step">
+          <span class="step-badge">3교시</span>
+          <div>
+            <div class="curr-title">1:1 막히는 부분 해결 &amp; Q&amp;A</div>
+            <div class="curr-desc">개인 노트북 환경 점검, 바로 써먹을 수진쌤 프롬프트·스킬 공유</div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="sub-block">
+        <div class="sub-title">준비물</div>
+        <ul>
+          <li>개인 노트북 및 충전기 (필수)</li>
+          <li>클로드 계정 (무료 계정도 가능 · 유료 플랜 권장)</li>
+          <li>실습에 바로 써 볼 우리 반 자료 1~2가지 (관찰일지·보육일지 등)</li>
+        </ul>
+      </div>
+
+      <div class="sub-block">
+        <div class="sub-title">환불 기준</div>
+        <ul>
+          <li>강의일 7일 전까지: 전액(100%) 환불</li>
+          <li>강의일 3~6일 전까지: 50% 환불</li>
+          <li>강의일 2일 전 ~ 당일: 대관 및 소수 정원 확정으로 환불 불가 (타인 양도 가능)</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="col">
+      <section class="card" id="schedule">
+        <h2>
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
+          확정 일정
+        </h2>
+        <div class="date-ticket">
+          <div>
+            <div class="date-main">2027년 1월 9일 (토) 오후 2:00 ~ 5:00</div>
+            <div class="date-sub">비욘드워크 평촌점 2층 회의실 · 3시간 실습</div>
+          </div>
+          <span class="ticket-pill">1회 확정</span>
+        </div>
+
+        <div class="sub-block">
+          <div class="sub-title" style="display:flex; align-items:center; gap:6px;">
+            <svg class="glyph" aria-hidden="true" style="width:18px;height:18px;"><use href="#glyph-won"></use></svg>
+            수강료 및 입금 안내
+          </div>
+          <div class="fee-row">
+            <span class="fee-label">수강료 · 정원 6~8명 소수정예</span>
+            <span class="fee-amount">80,000원</span>
+          </div>
+          <div class="account-box">
+            <div class="account-info">
+              <div class="account-bank">카카오뱅크 (계좌이체)</div>
+              <div><span class="account-num" id="acctNum">3333-2044-91211</span><span class="account-holder">예금주 임수진</span></div>
+            </div>
+            <button type="button" class="copy-btn" id="copyBtn" data-copy="3333-2044-91211" aria-label="계좌번호 복사">계좌번호 복사</button>
+          </div>
+          <p class="fee-note">신청서를 제출한 뒤 위 계좌로 <b>80,000원</b>을 입금해 주시면 신청이 완료돼요. 입금자명이 신청자와 다르면 신청서에 입금자명을 꼭 적어 주세요.</p>
+        </div>
+      </section>
+
+      <section class="card" id="apply">
+        <h2>
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-pen"></use></svg>
+          신청서 작성하기
+        </h2>
+
+        <form id="applyForm" novalidate>
+          <div class="field">
+            <label for="name">성함<span class="req">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="예: 김수진" required>
+          </div>
+          <div class="field">
+            <label for="contact">연락처<span class="req">*</span></label>
+            <input id="contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-0000-0000" required>
+          </div>
+          <div class="field">
+            <label for="role">원 형태 / 담당 연령<span class="req">*</span></label>
+            <input id="role" name="role" type="text" placeholder="예: 직장어린이집 만2세" required>
+          </div>
+          <div class="field">
+            <label for="payer">입금자명<span class="req">*</span></label>
+            <input id="payer" name="payer" type="text" placeholder="신청자와 다를 경우 확인용 · 같으면 성함과 동일하게" required>
+          </div>
+          <div class="field">
+            <label for="memo">강의에서 가장 해결하고 싶은 점<span class="opt">(선택)</span></label>
+            <textarea id="memo" name="memo" placeholder="예: 관찰일지랑 면담 질문 정리가 제일 막막해요"></textarea>
+          </div>
+
+          <div class="consent">
+            <label class="consent-head" for="consent">
+              <input id="consent" name="consent" type="checkbox" value="동의함" required>
+              <span>개인정보 수집·이용에 동의합니다 <span class="req">(필수)</span></span>
+            </label>
+            <div class="consent-body">
+              <div><b>수집 항목</b> 성함 · 연락처 · 소속 원/담당 연령 · 입금자명 · (선택) 강의에서 해결하고 싶은 점</div>
+              <div><b>수집 목적</b> 1월 9일 클로드 평가제 실전반 신청 확인 및 안내</div>
+              <div><b>보유 기간</b> 강의 종료 및 환불 정산 완료 후 파기</div>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">신청서 제출하기</button>
+          <div class="form-error" id="formError" role="alert"></div>
+        </form>
+
+        <div class="result-box" id="resultBox" role="status" aria-live="polite">
+          <strong>신청서가 접수되었어요!</strong>
+          <div id="resultSummary"></div>
+          <div class="acct-line">
+            <span>카카오뱅크 <b>3333-2044-91211</b> (임수진) · 80,000원</span>
+            <button type="button" class="copy-btn" data-copy="3333-2044-91211">계좌번호 복사</button>
+          </div>
+          <div style="margin-top:10px; font-size:13px;">입금까지 완료되면 신청 확정! 입금 확인 후 안내 문자를 보내드려요.</div>
+          <div class="result-links">
+            <a href="#" id="formFallbackLink" target="_blank" rel="noopener">구글 폼으로도 제출하기 (입력 내용이 채워진 채 열려요)</a>
+          </div>
+        </div>
+
+        <div class="form-alt">
+          신청서는 구글 폼으로 접수돼요. 페이지에서 제출이 안 되면 <a href="https://docs.google.com/forms/d/e/1FAIpQLScRAH39TzoGzRPHTja7Pvn4TF6W4IzwXJQbjX-yFjQv23xKPQ/viewform" target="_blank" rel="noopener">구글 폼 원본</a>에서 작성해 주세요.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="foot">궁금한 점은 인스타그램 <a href="https://www.instagram.com/soojin_ssam/" target="_blank" rel="noopener">@soojin_ssam</a> DM으로 편하게 물어봐 주세요.</div>
+</div>
+
+<script>
+(function() {
+  // Google Form (soojin8191@gmail.com) 설정
+  var FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScRAH39TzoGzRPHTja7Pvn4TF6W4IzwXJQbjX-yFjQv23xKPQ/formResponse';
+  var FORM_VIEW = 'https://docs.google.com/forms/d/e/1FAIpQLScRAH39TzoGzRPHTja7Pvn4TF6W4IzwXJQbjX-yFjQv23xKPQ/viewform';
+  var ENTRY = {
+    name: 'entry.264452180',
+    contact: 'entry.1378715883',
+    role: 'entry.391202703',
+    payer: 'entry.198965291',
+    memo: 'entry.1263650350',
+    consent: 'entry.509665669'
+  };
+
+  function copyText(text, btn) {
+    function done() {
+      var prev = btn.textContent;
+      btn.textContent = '복사 완료!';
+      btn.classList.add('copied');
+      setTimeout(function() {
+        btn.textContent = prev;
+        btn.classList.remove('copied');
+      }, 1800);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) { done(); } else { window.prompt('계좌번호를 복사해 주세요', text); }
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  document.querySelectorAll('.copy-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      copyText(btn.getAttribute('data-copy'), btn);
+    });
+  });
+
+  var form = document.getElementById('applyForm');
+  var submitBtn = document.getElementById('submitBtn');
+  var errorBox = document.getElementById('formError');
+  var resultBox = document.getElementById('resultBox');
+  var resultSummary = document.getElementById('resultSummary');
+  var fallbackLink = document.getElementById('formFallbackLink');
+
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.classList.add('show');
+  }
+  function clearError() {
+    errorBox.textContent = '';
+    errorBox.classList.remove('show');
+  }
+
+  function buildParams(data) {
+    var p = new URLSearchParams();
+    p.append(ENTRY.name, data.name);
+    p.append(ENTRY.contact, data.contact);
+    p.append(ENTRY.role, data.role);
+    p.append(ENTRY.payer, data.payer);
+    if (data.memo) p.append(ENTRY.memo, data.memo);
+    p.append(ENTRY.consent, '동의함');
+    return p;
+  }
+
+  function buildPrefilledUrl(params) {
+    var sp = new URLSearchParams();
+    sp.append('usp', 'pp_url');
+    params.forEach(function(value, key) { sp.append(key, value); });
+    return FORM_VIEW + '?' + sp.toString();
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    clearError();
+
+    var data = {
+      name: document.getElementById('name').value.trim(),
+      contact: document.getElementById('contact').value.trim(),
+      role: document.getElementById('role').value.trim(),
+      payer: document.getElementById('payer').value.trim(),
+      memo: document.getElementById('memo').value.trim()
+    };
+    var consent = document.getElementById('consent').checked;
+
+    if (!data.name) { showError('성함을 입력해 주세요.'); document.getElementById('name').focus(); return; }
+    if (!data.contact) { showError('연락처를 입력해 주세요.'); document.getElementById('contact').focus(); return; }
+    if (!data.role) { showError('원 형태 / 담당 연령을 입력해 주세요.'); document.getElementById('role').focus(); return; }
+    if (!data.payer) { showError('입금자명을 입력해 주세요. 신청자와 같으면 성함을 그대로 적어 주세요.'); document.getElementById('payer').focus(); return; }
+    if (!consent) { showError('개인정보 수집·이용에 동의해 주셔야 신청이 접수돼요.'); document.getElementById('consent').focus(); return; }
+
+    var params = buildParams(data);
+    submitBtn.disabled = true;
+    submitBtn.textContent = '제출 중...';
+
+    fetch(FORM_ACTION, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: params
+    }).then(function() {
+      resultSummary.innerHTML = '<b>' + escapeHtml(data.name) + '</b>님, 2027년 1월 9일 (토) 오후 2:00 ~ 5:00 · 비욘드워크 평촌점 2층 회의실로 접수되었어요. 입금자명: ' + escapeHtml(data.payer);
+      fallbackLink.href = buildPrefilledUrl(params);
+      form.style.display = 'none';
+      resultBox.classList.add('show');
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }).catch(function() {
+      submitBtn.disabled = false;
+      submitBtn.textContent = '신청서 제출하기';
+      showError('제출에 실패했어요. 잠시 후 다시 시도하거나, 아래 "구글 폼 원본" 링크에서 작성해 주세요.');
+    });
+  });
+
+  function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+})();
+</script>
+</body>
+</html>
