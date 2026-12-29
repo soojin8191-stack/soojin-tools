@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>클로드 평가제 실전반 · 2027.1.9(토) 오후 2~5시 | 수진쌤</title>
-<meta name="description" content="2027년 1월 9일(토) 오후 2:00~5:00 · 비욘드워크 평촌점 2층 회의실 · 정원 6~8명 소수정예 · 수강료 80,000원 (계좌이체) · 수진쌤 클로드 평가제 실전반 신청 페이지">
+<title>클로드 평가제 실전반 · 2027.1.9(토) 14:30~17:30 | 수진쌤</title>
+<meta name="description" content="2027년 1월 9일(토) 14:30~17:30 · 비욘드워크 안양평촌점 2층 회의실 · 선착순 6명 소수정예 · 정가 99,000원 → 오픈 특가 90,000원 · 수진쌤 클로드 평가제 실전반 신청 페이지">
 <meta name="theme-color" content="#E6F3FF">
 <meta property="og:title" content="[수진쌤] 1/9(토) 클로드 평가제 실전반">
-<meta property="og:description" content="2027년 1월 9일(토) 오후 2:00~5:00 · 비욘드워크 평촌점 2층 회의실 · 정원 6~8명 소수정예 · 수강료 80,000원">
+<meta property="og:description" content="2027년 1월 9일(토) 14:30~17:30 · 비욘드워크 안양평촌점 2층 회의실 · 선착순 6명 · 오픈 특가 90,000원 (정가 99,000원)">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://soojin8191-stack.github.io/soojin-tools/eval-class/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -144,6 +144,8 @@ h1 {
   font-weight: 700;
   color: var(--ink);
 }
+
+.nw { white-space: nowrap; }
 
 .main-grid {
   display: grid;
@@ -310,82 +312,166 @@ h1 {
   .ticket-pill { color: #0D1B2A; }
 }
 
-/* 수강료·계좌 */
-.fee-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-
-.fee-label {
-  font-size: 13.5px;
-  color: var(--ink-muted);
-  font-weight: 600;
-}
-
-.fee-amount {
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--ink);
-}
-
-.account-box {
+/* 장소·편의 안내 */
+.venue-block {
   background: var(--surface-alt);
   border-radius: 14px;
   padding: 12px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
+  margin-top: 12px;
 }
 
-.account-info {
-  min-width: 0;
-}
-
-.account-bank {
-  font-size: 12px;
-  color: var(--ink-muted);
-  font-weight: 600;
-}
-
-.account-num {
-  font-size: 16px;
+.venue-name {
+  font-size: 14.5px;
   font-weight: 800;
-  letter-spacing: 0.2px;
+  color: var(--ink);
+  line-height: 1.45;
 }
 
-.account-holder {
+.venue-detail {
   font-size: 13px;
   color: var(--ink-muted);
   font-weight: 600;
-  margin-left: 6px;
+  margin-top: 2px;
+  line-height: 1.55;
 }
 
-.copy-btn {
-  border: none;
-  border-radius: 12px;
+.venue-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.venue-list li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.venue-list li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+.venue-list b {
+  color: var(--ink);
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+/* 수강료·신청 안내 */
+.price-box {
+  background: var(--surface-alt);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.price-orig {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.price-now {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.price-tag {
+  display: inline-block;
   background: var(--accent);
   color: #FFFFFF;
-  font-family: inherit;
-  font-size: 13.5px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 10px 14px;
-  min-height: 44px;
-  cursor: pointer;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-right: 6px;
+  vertical-align: 3px;
   white-space: nowrap;
-  transition: transform 0.12s ease, opacity 0.15s ease;
-  -webkit-tap-highlight-color: transparent;
 }
 
-.copy-btn:active { transform: scale(0.97); }
-.copy-btn.copied { background: var(--ok-ink); }
 @media (prefers-color-scheme: dark) {
-  .copy-btn { color: #0D1B2A; }
-  .copy-btn.copied { color: #0D1B2A; background: #6EE7B7; }
+  .price-tag { color: #0D1B2A; }
+}
+
+.price-sub {
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.flow-steps {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flow-steps li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--surface-alt);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.flow-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .flow-num { color: #0D1B2A; }
+}
+
+.flow-text {
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.flow-text b {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .fee-note {
@@ -536,25 +622,26 @@ textarea {
   margin-bottom: 6px;
 }
 
-.result-box .acct-line {
+.result-next {
   margin-top: 10px;
   padding: 10px 12px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.65);
   color: var(--ink);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 @media (prefers-color-scheme: dark) {
-  .result-box .acct-line { background: rgba(13, 27, 42, 0.55); }
+  .result-next { background: rgba(13, 27, 42, 0.55); }
 }
 
-.result-box .acct-line b { font-weight: 800; }
+.result-next b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
 
 .result-links {
   margin-top: 12px;
@@ -620,19 +707,19 @@ textarea {
     <div class="info-grid">
       <div class="info-item">
         <div class="info-label">일정</div>
-        <div class="info-val">2027년 1월 9일 (토) 오후 2:00 ~ 5:00</div>
+        <div class="info-val">2027. 1. 9 (토) <span class="nw">14:30 ~ 17:30</span></div>
       </div>
       <div class="info-item">
         <div class="info-label">장소</div>
-        <div class="info-val">비욘드워크 평촌점 2층 회의실 (범계역)</div>
+        <div class="info-val">비욘드워크 안양평촌점 <span class="nw">2층 회의실</span></div>
       </div>
       <div class="info-item">
         <div class="info-label">정원</div>
-        <div class="info-val">6~8명 소수정예 · 3시간 실습</div>
+        <div class="info-val">선착순 6명 · <span class="nw">소수정예 1:1 밀착 코칭</span></div>
       </div>
       <div class="info-item">
         <div class="info-label">수강료</div>
-        <div class="info-val">80,000원 · 계좌이체 (스낵바 · 주차 2h 무료)</div>
+        <div class="info-val">오픈 특가 90,000원 <span class="nw">(정가 99,000원)</span></div>
       </div>
     </div>
   </section>
@@ -695,27 +782,46 @@ textarea {
           <span class="ticket-pill">1회 확정</span>
         </h2>
         <div class="date-ticket">
-          <div class="date-main">2027. 1. 9 (토) 오후 2:00 ~ 5:00</div>
-          <div class="date-sub">비욘드워크 평촌점 2층 회의실 · 3시간 실습</div>
+          <div class="date-main">2027. 1. 9 (토) 14:30 ~ 17:30</div>
+          <div class="date-sub">비욘드워크 안양평촌점 2층 회의실 · 3시간 실습</div>
+        </div>
+
+        <div class="venue-block">
+          <div class="venue-name">비욘드워크 안양평촌점 2층 회의실</div>
+          <div class="venue-detail">경기 안양시 동안구 시민대로 181 삼성생명빌딩 2층 · 범계역 1번 출구 도보 1분</div>
+          <ul class="venue-list">
+            <li><span><b>무료 스낵바</b>커피·차·제빙기·과자 이용 가능</span></li>
+            <li><span><b>건물 주차 2시간 무료</b>1일 1회 · OA존 PC에서 차량번호 등록 (이후 30분당 1,000원)</span></li>
+          </ul>
         </div>
 
         <div class="sub-block">
           <div class="sub-title" style="display:flex; align-items:center; gap:6px;">
             <svg class="glyph" aria-hidden="true" style="width:18px;height:18px;"><use href="#glyph-won"></use></svg>
-            수강료 및 입금 안내
+            수강료 및 신청 안내
           </div>
-          <div class="fee-row">
-            <span class="fee-label">수강료 · 정원 6~8명 소수정예</span>
-            <span class="fee-amount">80,000원</span>
-          </div>
-          <div class="account-box">
-            <div class="account-info">
-              <div class="account-bank">카카오뱅크 (계좌이체)</div>
-              <div><span class="account-num" id="acctNum">3333-2044-91211</span><span class="account-holder">예금주 임수진</span></div>
+          <div class="price-box">
+            <div class="price-row">
+              <span class="price-orig">정가 99,000원</span>
+              <span class="price-now"><span class="price-tag">오픈 특가</span>90,000원</span>
             </div>
-            <button type="button" class="copy-btn" id="copyBtn" data-copy="3333-2044-91211" aria-label="계좌번호 복사">계좌번호 복사</button>
+            <div class="price-sub">약 10% 할인 · 정원 선착순 6명 (소수정예 1:1 밀착 코칭)</div>
           </div>
-          <p class="fee-note">신청서를 제출한 뒤 위 계좌로 <b>80,000원</b>을 입금해 주시면 신청이 완료돼요. 입금자명이 신청자와 다르면 신청서에 입금자명을 꼭 적어 주세요.</p>
+          <ol class="flow-steps">
+            <li>
+              <span class="flow-num">1</span>
+              <div class="flow-text"><b>신청서 작성</b>아래 신청서를 제출해 주세요.</div>
+            </li>
+            <li>
+              <span class="flow-num">2</span>
+              <div class="flow-text"><b>선착순 확정 안내 문자 발송</b>선착순 6명 기준으로 확정되면 안내 문자를 보내드려요.</div>
+            </li>
+            <li>
+              <span class="flow-num">3</span>
+              <div class="flow-text"><b>기한 내 입금 → 최종 확정</b>문자로 안내드린 기한 내 입금하시면 최종 확정돼요. 미입금 시 다음 대기자에게 순서가 넘어갑니다.</div>
+            </li>
+          </ol>
+          <p class="fee-note">입금 계좌는 확정 안내 문자에 함께 보내드려요.</p>
         </div>
       </section>
 
@@ -739,8 +845,8 @@ textarea {
             <input id="role" name="role" type="text" placeholder="예: 직장어린이집 만2세" required>
           </div>
           <div class="field">
-            <label for="payer">입금자명<span class="req">*</span></label>
-            <input id="payer" name="payer" type="text" placeholder="신청자와 다를 경우 확인용 · 같으면 성함과 동일하게" required>
+            <label for="payer">입금자명<span class="opt">(선택)</span></label>
+            <input id="payer" name="payer" type="text" placeholder="성함과 같으면 비워 두세요 · 다를 때만 적어 주세요">
           </div>
           <div class="field">
             <label for="memo">강의에서 가장 해결하고 싶은 점<span class="opt">(선택)</span></label>
@@ -766,11 +872,10 @@ textarea {
         <div class="result-box" id="resultBox" role="status" aria-live="polite">
           <strong>신청서가 접수되었어요!</strong>
           <div id="resultSummary"></div>
-          <div class="acct-line">
-            <span>카카오뱅크 <b>3333-2044-91211</b> (임수진) · 80,000원</span>
-            <button type="button" class="copy-btn" data-copy="3333-2044-91211">계좌번호 복사</button>
+          <div class="result-next">
+            <b>다음 순서</b>
+            선착순 확정 안내 문자를 받으신 뒤, 안내드린 기한 내 입금하시면 최종 확정돼요. 기한 내 미입금 시 다음 대기자에게 순서가 넘어갑니다.
           </div>
-          <div style="margin-top:10px; font-size:13px;">입금까지 완료되면 신청 확정! 입금 확인 후 안내 문자를 보내드려요.</div>
           <div class="result-links">
             <a href="#" id="formFallbackLink" target="_blank" rel="noopener">구글 폼으로도 제출하기 (입력 내용이 채워진 채 열려요)</a>
           </div>
@@ -795,47 +900,10 @@ textarea {
     name: 'entry.264452180',
     contact: 'entry.1378715883',
     role: 'entry.391202703',
-    payer: 'entry.198965291',
+    payer: 'entry.341259889',
     memo: 'entry.1263650350',
     consent: 'entry.509665669'
   };
-
-  function copyText(text, btn) {
-    function done() {
-      var prev = btn.textContent;
-      btn.textContent = '복사 완료!';
-      btn.classList.add('copied');
-      setTimeout(function() {
-        btn.textContent = prev;
-        btn.classList.remove('copied');
-      }, 1800);
-    }
-    function fallback() {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-1000px';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-      document.body.removeChild(ta);
-      if (ok) { done(); } else { window.prompt('계좌번호를 복사해 주세요', text); }
-    }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done).catch(fallback);
-    } else {
-      fallback();
-    }
-  }
-
-  document.querySelectorAll('.copy-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      copyText(btn.getAttribute('data-copy'), btn);
-    });
-  });
 
   var form = document.getElementById('applyForm');
   var submitBtn = document.getElementById('submitBtn');
@@ -858,7 +926,7 @@ textarea {
     p.append(ENTRY.name, data.name);
     p.append(ENTRY.contact, data.contact);
     p.append(ENTRY.role, data.role);
-    p.append(ENTRY.payer, data.payer);
+    if (data.payer) p.append(ENTRY.payer, data.payer);
     if (data.memo) p.append(ENTRY.memo, data.memo);
     p.append(ENTRY.consent, '동의함');
     return p;
@@ -887,7 +955,6 @@ textarea {
     if (!data.name) { showError('성함을 입력해 주세요.'); document.getElementById('name').focus(); return; }
     if (!data.contact) { showError('연락처를 입력해 주세요.'); document.getElementById('contact').focus(); return; }
     if (!data.role) { showError('원 형태 / 담당 연령을 입력해 주세요.'); document.getElementById('role').focus(); return; }
-    if (!data.payer) { showError('입금자명을 입력해 주세요. 신청자와 같으면 성함을 그대로 적어 주세요.'); document.getElementById('payer').focus(); return; }
     if (!consent) { showError('개인정보 수집·이용에 동의해 주셔야 신청이 접수돼요.'); document.getElementById('consent').focus(); return; }
 
     var params = buildParams(data);
@@ -899,7 +966,7 @@ textarea {
       mode: 'no-cors',
       body: params
     }).then(function() {
-      resultSummary.innerHTML = '<b>' + escapeHtml(data.name) + '</b>님, 2027년 1월 9일 (토) 오후 2:00 ~ 5:00 · 비욘드워크 평촌점 2층 회의실로 접수되었어요. 입금자명: ' + escapeHtml(data.payer);
+      resultSummary.innerHTML = '<b>' + escapeHtml(data.name) + '</b>님, 2027년 1월 9일 (토) 14:30 ~ 17:30 · 비욘드워크 안양평촌점 2층 회의실로 신청서가 접수되었어요.' + (data.payer ? ' 입금자명: ' + escapeHtml(data.payer) : '');
       fallbackLink.href = buildPrefilledUrl(params);
       form.style.display = 'none';
       resultBox.classList.add('show');
