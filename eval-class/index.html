@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>클로드 평가제 실전반 · 2027.1.9(토) 14:30~17:30 | 수진쌤</title>
-<meta name="description" content="2027년 1월 9일(토) 14:30~17:30 · 비욘드워크 안양평촌점 2층 회의실 · 선착순 6명 소수정예 · 정가 99,000원 → 오픈 특가 90,000원 · 수진쌤 클로드 평가제 실전반 신청 페이지">
+<meta name="description" content="2027년 1월 9일(토) 14:30~17:30 · 비욘드워크 안양평촌점 2층 회의실 · 선착순 6명 소수정예 · 정가 99,000원 → 오픈 특가 90,000원 · 신청 마감 2027. 1. 6 (수)까지 · 최소 4명부터 진행 · 수진쌤 클로드 평가제 실전반 신청 페이지">
 <meta name="theme-color" content="#E6F3FF">
 <meta property="og:title" content="[수진쌤] 1/9(토) 클로드 평가제 실전반">
-<meta property="og:description" content="2027년 1월 9일(토) 14:30~17:30 · 비욘드워크 안양평촌점 2층 회의실 · 선착순 6명 · 오픈 특가 90,000원 (정가 99,000원)">
+<meta property="og:description" content="2027년 1월 9일(토) 14:30~17:30 · 비욘드워크 안양평촌점 2층 회의실 · 선착순 6명 · 오픈 특가 90,000원 (정가 99,000원) · 신청 마감 2027. 1. 6 (수)까지 · 최소 4명부터 진행">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://soojin8191-stack.github.io/soojin-tools/eval-class/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -666,6 +666,54 @@ textarea {
   color: var(--ink-muted);
 }
 
+/* 신청 마감 · 최소 진행 인원 안내 */
+.notice {
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.notice-hero { margin-top: 12px; }
+.notice-price { margin-top: 10px; }
+.notice-apply { margin-bottom: 14px; }
+
+.notice-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.notice-chip {
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .notice-chip { color: #0D1B2A; }
+}
+
+.notice-sub {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
 .foot {
   margin-top: 18px;
   text-align: center;
@@ -721,6 +769,11 @@ textarea {
         <div class="info-label">수강료</div>
         <div class="info-val">오픈 특가 90,000원 <span class="nw">(정가 99,000원)</span></div>
       </div>
+    </div>
+
+    <div class="notice notice-hero">
+      <div class="notice-main"><span class="notice-chip">신청 마감</span><span>2027. 1. 6 (수)까지</span></div>
+      <div class="notice-sub">※ 최소 4명부터 진행해요. 인원이 모이지 않으면 미리 연락드리고 전액 환불해 드려요!</div>
     </div>
   </section>
 
@@ -807,6 +860,10 @@ textarea {
             </div>
             <div class="price-sub">약 10% 할인 · 정원 선착순 6명 (소수정예 1:1 밀착 코칭)</div>
           </div>
+          <div class="notice notice-price">
+            <div class="notice-main"><span class="notice-chip">신청 마감</span><span>2027. 1. 6 (수)까지</span></div>
+            <div class="notice-sub">※ 최소 4명부터 진행해요. 인원이 모이지 않으면 미리 연락드리고 전액 환불해 드려요!</div>
+          </div>
           <ol class="flow-steps">
             <li>
               <span class="flow-num">1</span>
@@ -830,6 +887,11 @@ textarea {
           <svg class="glyph" aria-hidden="true"><use href="#glyph-pen"></use></svg>
           신청서 작성하기
         </h2>
+
+        <div class="notice notice-apply">
+          <div class="notice-main"><span class="notice-chip">신청 마감</span><span>2027. 1. 6 (수)까지</span></div>
+          <div class="notice-sub">※ 최소 4명부터 진행해요. 인원이 모이지 않으면 미리 연락드리고 전액 환불해 드려요!</div>
+        </div>
 
         <form id="applyForm" novalidate>
           <div class="field">
